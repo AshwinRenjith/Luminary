@@ -53,10 +53,10 @@ npm run preview
 ```
 
 ## Sharing Service
-- API lives in `server/index.mjs` and persists universes to `server/data/shares.json` (JSON file storage by default).
-- During development/preview, `npm run dev` / `npm run preview` automatically launch the share service alongside Vite.
-- For production hosting, deploy the Express server separately and set `VITE_API_URL` to its public base URL (e.g. `https://api.example.com`). The client will call `${VITE_API_URL}/share` directly when generating links.
-- Payload limit defaults to **25 MB**; large constellations with high-resolution photos may require increasing `MAX_SHARE_SIZE` or optimizing uploads.
+- **Local development**: The Express API in `server/index.mjs` persists universes to `server/data/shares.json`. `npm run dev` / `npm run preview` automatically launch it alongside Vite.
+- **Production (Vercel)**: The `api/share*.ts` serverless functions write snapshots to [Vercel Blob](https://vercel.com/docs/storage/vercel-blob). Add a `BLOB_READ_WRITE_TOKEN` environment variable in your Vercel project (create one via `npx @vercel/blob@latest token`) so those routes can store and read data.
+- The client resolves `import.meta.env.VITE_API_URL ?? '/api'`. Leave the variable empty on Vercel (so it hits the bundled API). If you self-host the Express server elsewhere, set `VITE_API_URL` to its public base URL (e.g. `https://api.example.com`).
+- Payload limit defaults to **25 MB**; large constellations with high-resolution photos may require increasing `MAX_SHARE_SIZE` locally or optimizing uploads.
     UniverseViewer.tsx  → Recipient-facing journey (“Voyager mode”)
   store/useUniverseStore.ts → Zustand store + persistence layer
   lib/
