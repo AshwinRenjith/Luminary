@@ -1,9 +1,10 @@
-import React from 'react';
+import { forwardRef } from 'react';
+import type { InputHTMLAttributes } from 'react';
 import { cn } from '../../lib/utils';
 
-interface GlassInputProps extends React.InputHTMLAttributes<HTMLInputElement> {}
+interface GlassInputProps extends InputHTMLAttributes<HTMLInputElement> {}
 
-export const GlassInput = React.forwardRef<HTMLInputElement, GlassInputProps>(
+export const GlassInput = forwardRef<HTMLInputElement, GlassInputProps>(
   ({ className, ...props }, ref) => {
     return (
       <input
